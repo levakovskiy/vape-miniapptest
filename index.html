@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>BLUECLOUD — Vape Store</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://telegram.org"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#060a12;color:#f8fafc;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:90px;border-left:1px solid #162033;border-right:1px solid #162033}
@@ -14,16 +14,21 @@ body{background:#060a12;color:#f8fafc;max-width:480px;margin:0 auto;min-height:1
 .top{display:flex;justify-content:space-between;align-items:center;padding:16px;background:#060a12;border-bottom:1px solid #162033;position:sticky;top:0;z-index:10}
 .logo{font-size:20px;font-weight:800}.logo span{color:#0077ff;text-shadow:0 0 12px rgba(0,119,255,.6)}
 .tag{font-size:12px;color:#60a5fa;background:rgba(0,119,255,.12);border:1px solid rgba(0,119,255,.35);padding:5px 10px;border-radius:20px}
-.tabs{display:flex;gap:8px;padding:14px 16px;overflow-x:auto}
+.search-box{padding:12px 16px 0}
+.search-in{width:100%;background:#0d1526;color:#f8fafc;border:1px solid #1e2d4a;border-radius:12px;padding:11px 14px;font-size:14px;outline:none}
+.search-in:focus{border-color:#0077ff;box-shadow:0 0 12px rgba(0,119,255,.3)}
+.tabs{display:flex;gap:8px;padding:12px 16px;overflow-x:auto}
 .tab{background:#0d1526;color:#94a3b8;border:1px solid #1e2d4a;padding:8px 16px;border-radius:20px;font-size:14px;cursor:pointer;white-space:nowrap}
 .tab.on{background:#0077ff;color:#fff;border-color:#0077ff;box-shadow:0 0 15px rgba(0,119,255,.45)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
 .card{background:#0d1526;border:1px solid #1e2d4a;border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
-.pic{height:90px;border-radius:12px;background:radial-gradient(circle,rgba(0,119,255,.22),transparent 70%);display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:8px}
+.pic{height:110px;border-radius:12px;background:radial-gradient(circle,rgba(0,119,255,.22),transparent 75%);display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:8px;overflow:hidden;position:relative}
+.pic img{width:100%;height:100%;object-fit:contain;padding:6px}
 .ttl{font-size:14px;font-weight:600;margin-bottom:4px}.sub{font-size:12px;color:#94a3b8;margin-bottom:8px}
 .sel{width:100%;background:#060a12;color:#f8fafc;border:1px solid #1e2d4a;border-radius:8px;padding:6px;font-size:12px;margin-bottom:10px}
 .bot{display:flex;justify-content:space-between;align-items:center}.prc{font-size:15px;font-weight:700;color:#60a5fa}
 .add{background:rgba(0,119,255,.15);color:#60a5fa;border:1px solid #0077ff;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer}
+.empty{grid-column:1/-1;text-align:center;color:#94a3b8;padding:30px 0;font-size:14px}
 .bar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:448px;background:#0077ff;color:#fff;padding:15px 20px;border-radius:14px;display:none;justify-content:space-between;font-weight:600;box-shadow:0 8px 25px rgba(0,119,255,.5);cursor:pointer;z-index:20}
 .ov{position:fixed;inset:0;background:rgba(6,10,18,.92);z-index:50;display:none;flex-direction:column;justify-content:flex-end}
 .sh{background:#0d1526;border-top:1px solid #0077ff;border-radius:20px 20px 0 0;padding:20px;max-width:480px;width:100%;margin:0 auto;max-height:85vh;overflow-y:auto}
@@ -43,6 +48,10 @@ body{background:#060a12;color:#f8fafc;max-width:480px;margin:0 auto;min-height:1
 <div class="top">
   <div class="logo">BLUE<span>CLOUD</span></div>
   <div class="tag">📍 Бронь / Самовывоз</div>
+</div>
+
+<div class="search-box">
+  <input type="text" class="search-in" id="srch" placeholder="🔍 Поиск по названию или вкусу..." oninput="draw()">
 </div>
 
 <div class="tabs">
@@ -79,12 +88,12 @@ var tg=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null;
 if(tg)tg.expand();
 
 var db=[
-  {id:1,c:'liq',i:'🧪',n:'Podonki Vintage 30ml',s:'Солевой • 20 мг',p:25,v:['Ледяная черника','Малиновый лимонад','Кислое яблоко']},
-  {id:2,c:'liq',i:'💧',n:'Brusko Salt 30ml',s:'Классика • 20 мг',p:22,v:['Энергетик','Виноградный сок','Мятная жвачка']},
-  {id:3,c:'crt',i:'🔋',n:'Картридж XROS Series',s:'Верхняя заправка • 2 мл',p:14,v:['0.6 Ом (Свободная)','0.8 Ом (Полутугая)','1.0 Ом (Тугая)']},
-  {id:4,c:'dev',i:'⚡',n:'Vaporesso XROS 4 Mini',s:'1000 mAh • Type-C',p:85,v:['Space Grey','Midnight Black','Neon Blue']},
-  {id:5,c:'crt',i:'🔌',n:'Картридж Minican',s:'Сетка • 3 мл',p:13,v:['0.8 Ом','1.0 Ом']},
-  {id:6,c:'dev',i:'💨',n:'Voopoo Vmate Pro',s:'900 mAh • Экран',p:92,v:['Dark Blue','Graphite','Silver']}
+  {id:1,c:'liq',i:'🧪',img:'podonki.png',n:'Podonki Vintage 30ml',s:'Солевой • 20 мг',p:25,v:['Ледяная черника','Малиновый лимонад','Кислое яблоко']},
+  {id:2,c:'liq',i:'💧',img:'brusko.png',n:'Brusko Salt 30ml',s:'Классика • 20 мг',p:22,v:['Энергетик','Виноградный сок','Мятная жвачка']},
+  {id:3,c:'crt',i:'🔋',img:'xros_cart.png',n:'Картридж XROS Series',s:'Верхняя заправка • 2 мл',p:14,v:['0.6 Ом (Свободная)','0.8 Ом (Полутугая)','1.0 Ом (Тугая)']},
+  {id:4,c:'dev',i:'⚡',img:'xros4.png',n:'Vaporesso XROS 4 Mini',s:'1000 mAh • Type-C',p:85,v:['Space Grey','Midnight Black','Neon Blue']},
+  {id:5,c:'crt',i:'🔌',img:'minican_cart.png',n:'Картридж Minican',s:'Сетка • 3 мл',p:13,v:['0.8 Ом','1.0 Ом']},
+  {id:6,c:'dev',i:'💨',img:'vmate.png',n:'Voopoo Vmate Pro',s:'900 mAh • Экран',p:92,v:['Dark Blue','Graphite','Silver']}
 ];
 var cur='all',cart=[];
 
@@ -97,16 +106,26 @@ function setCat(c,el){
 
 function draw(){
   var g=document.getElementById('grid');
+  var q=document.getElementById('srch').value.toLowerCase().trim();
   g.innerHTML='';
+  var shown=0;
   db.forEach(function(x){
     if(cur!=='all'&&x.c!==cur)return;
+    var matchName=x.n.toLowerCase().indexOf(q)!==-1;
+    var matchVar=x.v.some(function(v){return v.toLowerCase().indexOf(q)!==-1});
+    if(q&&!matchName&&!matchVar)return;
+    shown++;
     var d=document.createElement('div');
     d.className='card';
     var opts='';
     x.v.forEach(function(o){opts+='<option value="'+o+'">'+o+'</option>'});
-    d.innerHTML='<div><div class="pic">'+x.i+'</div><div class="ttl">'+x.n+'</div><div class="sub">'+x.s+'</div></div><div><select class="sel" id="s'+x.id+'">'+opts+'</select><div class="bot"><div class="prc">'+x.p+' BYN</div><button type="button" class="add" onclick="add('+x.id+')">+ В бронь</button></div></div>';
+    var picHtml='<img src="'+x.img+'" onerror="this.style.display=\'none\';this.parentNode.textContent=\''+x.i+'\'">';
+    d.innerHTML='<div><div class="pic">'+picHtml+'</div><div class="ttl">'+x.n+'</div><div class="sub">'+x.s+'</div></div><div><select class="sel" id="s'+x.id+'">'+opts+'</select><div class="bot"><div class="prc">'+x.p+' BYN</div><button type="button" class="add" onclick="add('+x.id+')">+ В бронь</button></div></div>';
     g.appendChild(d);
   });
+  if(shown===0){
+    g.innerHTML='<div class="empty">По запросу ничего не найдено</div>';
+  }
 }
 
 function add(id){
@@ -147,15 +166,14 @@ function finish(){
   var a=document.getElementById('adr').value;
   var s=cart.reduce(function(t,i){return t+i.p*i.q},0);
   var payload=JSON.stringify({items:cart,adr:a,sum:s});
-  if(tg && tg.sendData){
+  if(tg&&tg.sendData){
     tg.sendData(payload);
   }else{
     alert('Бронь оформлена!\nТочка: '+a+'\nСумма: '+s+' BYN');
     cart.length=0;
     upd();
-  }
 }
-
+}
 draw();
 </script>
 </body>
