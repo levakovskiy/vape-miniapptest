@@ -41,37 +41,22 @@ body{background:#020408 linear-gradient(rgba(2,4,8,.72),rgba(2,4,8,.88)),url('bg
 </style>
 </head>
 <body>
-
 <div class="age" id="ageBox">
   <div class="age-c">18+</div>
   <h2 style="margin-bottom:12px">Подтвердите ваш возраст</h2>
   <p style="font-size:14px;color:#94a3b8;max-width:320px;line-height:1.5;margin-bottom:26px">Каталог предназначен для ознакомления с ассортиментом и бронирования самовывоза для лиц старше 18 лет.</p>
   <button type="button" class="btn" id="ageBtn">Мне исполнилось 18 лет</button>
 </div>
-
-<div class="top">
-  <div class="logo">BLUE<span>CLOUD</span></div>
-  <div class="tag">📍 Бронь / Самовывоз</div>
-</div>
-
-<div class="search-box">
-  <input type="text" class="search-in" id="srch" placeholder="🔍 Поиск по названию или вкусу...">
-</div>
-
+<div class="top"><div class="logo">BLUE<span>CLOUD</span></div><div class="tag">📍 Бронь / Самовывоз</div></div>
+<div class="search-box"><input type="text" class="search-in" id="srch" placeholder="🔍 Поиск по названию или вкусу..."></div>
 <div class="tabs">
   <button type="button" class="tab on" data-cat="all">Все товары</button>
   <button type="button" class="tab" data-cat="liq">Жидкости</button>
   <button type="button" class="tab" data-cat="crt">Картриджи</button>
   <button type="button" class="tab" data-cat="dev">Устройства</button>
 </div>
-
 <div class="grid" id="grid"></div>
-
-<div class="bar" id="bar">
-  <span id="cnt">Корзина (0)</span>
-  <span id="tot">0 BYN →</span>
-</div>
-
+<div class="bar" id="bar"><span id="cnt">Корзина (0)</span><span id="tot">0 BYN →</span></div>
 <div class="ov" id="ov">
   <div class="sh">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
@@ -86,7 +71,6 @@ body{background:#020408 linear-gradient(rgba(2,4,8,.72),rgba(2,4,8,.88)),url('bg
     <button type="button" class="btn" id="ordBtn" style="max-width:100%;margin-top:8px">Забронировать товар</button>
   </div>
 </div>
-
 <script>
 var db=[
   {id:1,c:'liq',i:'🧪',img:'podonki.png',n:'Podonki Vintage 30ml',s:'Солевой • 20 мг',p:25,v:['Ледяная черника','Малиновый лимонад','Кислое яблоко']},
@@ -97,136 +81,51 @@ var db=[
   {id:6,c:'dev',i:'💨',img:'vmate.png',n:'Voopoo Vmate Pro',s:'900 mAh • Экран',p:92,v:['Dark Blue','Graphite','Silver']}
 ];
 var cur='all',cart=[],tg=null;
-
-var sTag=document.createElement('script');
-sTag.src='https://telegram'+'.org/js/telegram-web-app.js';
+var sTag=document.createElement('script');sTag.src='https://telegram'+'.org/js/telegram-web-app.js';
 sTag.onload=function(){if(window.Telegram&&window.Telegram.WebApp){tg=window.Telegram.WebApp;tg.expand()}};
 document.head.appendChild(sTag);
-
 document.getElementById('ageBtn').onclick=function(){document.getElementById('ageBox').style.display='none'};
 document.getElementById('srch').oninput=draw;
 document.getElementById('bar').onclick=function(){document.getElementById('ov').style.display='flex'};
 document.getElementById('clsBtn').onclick=function(){document.getElementById('ov').style.display='none'};
 document.getElementById('ordBtn').onclick=finish;
-
-document.addEventListener('pointerdown',function(e){
-  if(e.target.closest('.btn,.tab,.add,.bar,.qbtn')){
-    var app=tg||(window.Telegram&&window.Telegram.WebApp);
-    if(app&&app.HapticFeedback)app.HapticFeedback.impactOccurred('light');
-  }
-});
-
-document.querySelectorAll('.tab').forEach(function(t){
-  t.onclick=function(){
-    cur=t.getAttribute('data-cat');
-    document.querySelectorAll('.tab').forEach(function(b){b.className='tab'});
-    t.className='tab on';
-    draw();
-  };
-});
-
-function el(tag,cls,txt){
-  var n=document.createElement(tag);
-  if(cls)n.className=cls;
-  if(txt!==undefined)n.textContent=txt;
-  return n;
-}
-
+document.addEventListener('pointerdown',function(e){if(e.target.closest('.btn,.tab,.add,.bar,.qbtn')){var app=tg||(window.Telegram&&window.Telegram.WebApp);if(app&&app.HapticFeedback)app.HapticFeedback.impactOccurred('light')}});
+document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){cur=t.getAttribute('data-cat');document.querySelectorAll('.tab').forEach(function(b){b.className='tab'});t.className='tab on';draw()}});
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n}
 function draw(){
-  var g=document.getElementById('grid');
-  var q=document.getElementById('srch').value.toLowerCase().trim();
-  g.textContent='';
-  var shown=0;
+  var g=document.getElementById('grid'),q=document.getElementById('srch').value.toLowerCase().trim(),sh=0;g.textContent='';
   db.forEach(function(x){
     if(cur!=='all'&&x.c!==cur)return;
-    var m1=x.n.toLowerCase().indexOf(q)!==-1;
-    var m2=x.v.some(function(v){return v.toLowerCase().indexOf(q)!==-1});
-    if(q&&!m1&&!m2)return;
-    shown++;
-    var d=el('div','card');
-    var top=el('div');
-    var pic=el('div','pic');
-    var im=document.createElement('img');
-    im.src=x.img;
-    im.onerror=function(){this.style.display='none';pic.textContent=x.i};
-    pic.appendChild(im);
+    if(q&&x.n.toLowerCase().indexOf(q)===-1&&!x.v.some(function(v){return v.toLowerCase().indexOf(q)!==-1}))return;
+    sh++;var d=el('div','card'),top=el('div'),pic=el('div','pic'),im=document.createElement('img');
+    im.src=x.img;im.onerror=function(){this.style.display='none';pic.textContent=x.i};pic.appendChild(im);
     top.append(pic,el('div','ttl',x.n),el('div','sub',x.s));
-
-    var botWrap=el('div');
-    var sel=el('select','sel');
-    sel.id='s'+x.id;
-    x.v.forEach(function(o){
-      var opt=el('option','',o);
-      opt.value=o;
-      sel.appendChild(opt);
-    });
-    var bot=el('div','bot');
-    var addBtn=el('button','add','+ В бронь');
-    addBtn.type='button';
-addBtn.onclick=function(){add(x.id)};
-bot.append(el('div','prc',x.p+' BYN'),addBtn);
-botWrap.append(sel,bot);
-d.append(top,botWrap);
-g.appendChild(d);
-});
-if(shown===0)g.appendChild(el('div','empty','По запросу ничего не найдено'));
+    var bw=el('div'),sel=el('select','sel');sel.id='s'+x.id;
+    x.v.forEach(function(o){var opt=el('option','',o);opt.value=o;sel.appendChild(opt)});
+    var bot=el('div','bot'),ab=el('button','add','+ В бронь');ab.type='button';ab.onclick=function(){add(x.id)};
+    bot.append(el('div','prc',x.p+' BYN'),ab);bw.append(sel,bot);d.append(top,bw);g.appendChild(d);
+  });
+  if(sh===0)g.appendChild(el('div','empty','По запросу ничего не найдено'));
 }
-function add(id){
-var x=db.find(function(i){return i.id===id});
-var v=document.getElementById('s'+id).value;
-var k=id+'_'+v;
-var f=cart.find(function(i){return i.k===k});
-if(f)f.q++;else cart.push({k:k,n:x.n,v:v,p:x.p,q:1});
-upd();
-}
-function chg(idx,d){
-cart[idx].q+=d;
-if(cart[idx].q<=0)cart.splice(idx,1);
-upd();
-}
+  function add(id){var x=db.find(function(i){return i.id===id}),v=document.getElementById('s'+id).value,k=id+'_'+v,f=cart.find(function(i){return i.k===k});if(f)f.q++;else cart.push({k:k,n:x.n,v:v,p:x.p,q:1});upd()}
+function chg(idx,d){cart[idx].q+=d;if(cart[idx].q<=0)cart.splice(idx,1);upd()}
 function upd(){
-var q=0,s=0;
-var listEl=document.getElementById('list');
-listEl.textContent='';
+var q=0,s=0,le=document.getElementById('list');le.textContent='';
 cart.forEach(function(i,idx){
-q+=i.q;s+=i.pi.q;
-var row=el('div','row');
-var info=el('div');
-var bEl=el('div','',i.n);
-bEl.style.fontWeight='700';
-var subEl=el('div','',i.v+' • '+(i.pi.q)+' BYN');
-subEl.style.cssText='font-size:12px;color:#94a3b8';
-info.append(bEl,subEl);
-var ctrls=el('div');
-ctrls.style.cssText='display:flex;align-items:center;gap:8px';
-var mBtn=el('button','qbtn','-');
-mBtn.type='button';
-mBtn.onclick=function(){chg(idx,-1)};
-var pBtn=el('button','qbtn','+');
-pBtn.type='button';
-pBtn.onclick=function(){chg(idx,1)};
-ctrls.append(mBtn,el('span','',i.q),pBtn);
-row.append(info,ctrls);
-listEl.appendChild(row);
+q+=i.q;s+=i.pi.q;var r=el('div','row'),inf=el('div'),b=el('div','',i.n),sb=el('div','',i.v+' • '+(i.pi.q)+' BYN');
+b.style.fontWeight='700';sb.style.cssText='font-size:12px;color:#94a3b8';inf.append(b,sb);
+var ct=el('div');ct.style.cssText='display:flex;align-items:center;gap:8px';
+var mb=el('button','qbtn','-'),pb=el('button','qbtn','+');mb.type='button';pb.type='button';
+mb.onclick=function(){chg(idx,-1)};pb.onclick=function(){chg(idx,1)};
+ct.append(mb,el('span','',i.q),pb);r.append(inf,ct);le.appendChild(r);
 });
-var b=document.getElementById('bar');
-if(q>0){
-b.style.display='flex';
-document.getElementById('cnt').textContent='Корзина ('+q+')';
-document.getElementById('tot').textContent=s+' BYN →';
-document.getElementById('ordBtn').textContent='Забронировать ('+s+' BYN)';
-}else{
-b.style.display='none';
-document.getElementById('ov').style.display='none';
-}
+var bar=document.getElementById('bar');
+if(q>0){bar.style.display='flex';document.getElementById('cnt').textContent='Корзина ('+q+')';document.getElementById('tot').textContent=s+' BYN →';document.getElementById('ordBtn').textContent='Забронировать ('+s+' BYN)'}
+else{bar.style.display='none';document.getElementById('ov').style.display='none'}
 }
 function finish(){
-var a=document.getElementById('adr').value;
-var s=cart.reduce(function(t,i){return t+i.p*i.q},0);
-var payload=JSON.stringify({items:cart,adr:a,sum:s});
-var app=tg||(window.Telegram&&window.Telegram.WebApp);
-if(app&&app.sendData){app.sendData(payload)}
-else{alert('Бронь оформлена!\nТочка: '+a+'\nСумма: '+s+' BYN');cart.length=0;upd()}
+var a=document.getElementById('adr').value,s=cart.reduce(function(t,i){return t+i.p*i.q},0),pl=JSON.stringify({items:cart,adr:a,sum:s}),app=tg||(window.Telegram&&window.Telegram.WebApp);
+if(app&&app.sendData){app.sendData(pl)}else{alert('Бронь оформлена!\nТочка: '+a+'\nСумма: '+s+' BYN');cart.length=0;upd()}
 }
 draw();
 </script>
