@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>BLUECLOUD — Vape Store</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:#060a12;color:#f8fafc;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:90px;border-left:1px solid #162033;border-right:1px solid #162033}
+.age{position:fixed;inset:0;background:#060a12;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.age-c{width:92px;height:92px;border-radius:50%;border:2px solid #0077ff;color:#0077ff;font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:20px;box-shadow:0 0 25px rgba(0,119,255,.5),inset 0 0 15px rgba(0,119,255,.3)}
+.btn{background:#0077ff;color:#fff;border:none;border-radius:12px;padding:15px 24px;font-size:16px;font-weight:600;cursor:pointer;width:100%;max-width:320px;box-shadow:0 0 20px rgba(0,119,255,.5)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px;background:#060a12;border-bottom:1px solid #162033;position:sticky;top:0;z-index:10}
+.logo{font-size:20px;font-weight:800}.logo span{color:#0077ff;text-shadow:0 0 12px rgba(0,119,255,.6)}
+.tag{font-size:12px;color:#60a5fa;background:rgba(0,119,255,.12);border:1px solid rgba(0,119,255,.35);padding:5px 10px;border-radius:20px}
+.tabs{display:flex;gap:8px;padding:14px 16px;overflow-x:auto}
+.tab{background:#0d1526;color:#94a3b8;border:1px solid #1e2d4a;padding:8px 16px;border-radius:20px;font-size:14px;cursor:pointer;white-space:nowrap}
+.tab.on{background:#0077ff;color:#fff;border-color:#0077ff;box-shadow:0 0 15px rgba(0,119,255,.45)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.card{background:#0d1526;border:1px solid #1e2d4a;border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
+.pic{height:90px;border-radius:12px;background:radial-gradient(circle,rgba(0,119,255,.22),transparent 70%);display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:8px}
+.ttl{font-size:14px;font-weight:600;margin-bottom:4px}.sub{font-size:12px;color:#94a3b8;margin-bottom:8px}
+.sel{width:100%;background:#060a12;color:#f8fafc;border:1px solid #1e2d4a;border-radius:8px;padding:6px;font-size:12px;margin-bottom:10px}
+.bot{display:flex;justify-content:space-between;align-items:center}.prc{font-size:15px;font-weight:700;color:#60a5fa}
+.add{background:rgba(0,119,255,.15);color:#60a5fa;border:1px solid #0077ff;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer}
+.bar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:448px;background:#0077ff;color:#fff;padding:15px 20px;border-radius:14px;display:none;justify-content:space-between;font-weight:600;box-shadow:0 8px 25px rgba(0,119,255,.5);cursor:pointer;z-index:20}
+.ov{position:fixed;inset:0;background:rgba(6,10,18,.92);z-index:50;display:none;flex-direction:column;justify-content:flex-end}
+.sh{background:#0d1526;border-top:1px solid #0077ff;border-radius:20px 20px 0 0;padding:20px;max-width:480px;width:100%;margin:0 auto;max-height:85vh;overflow-y:auto}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #1e2d4a;font-size:14px}
+.qbtn{background:#060a12;border:1px solid #1e2d4a;color:#fff;width:28px;height:28px;border-radius:6px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="age" id="ageBox">
+  <div class="age-c">18+</div>
+  <h2 style="margin-bottom:12px">Подтвердите ваш возраст</h2>
+  <p style="font-size:14px;color:#94a3b8;max-width:320px;line-height:1.5;margin-bottom:26px">Каталог предназначен для ознакомления с ассортиментом и бронирования самовывоза для лиц старше 18 лет.</p>
+  <button type="button" class="btn" onclick="document.getElementById('ageBox').style.display='none'">Мне исполнилось 18 лет</button>
+</div>
+
+<div class="top">
+  <div class="logo">BLUE<span>CLOUD</span></div>
+  <div class="tag">📍 Бронь / Самовывоз</div>
+</div>
+
+<div class="tabs">
+  <button type="button" class="tab on" onclick="setCat('all',this)">Все товары</button>
+  <button type="button" class="tab" onclick="setCat('liq',this)">Жидкости</button>
+  <button type="button" class="tab" onclick="setCat('crt',this)">Картриджи</button>
+  <button type="button" class="tab" onclick="setCat('dev',this)">Устройства</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="bar" id="bar" onclick="document.getElementById('ov').style.display='flex'">
+  <span id="cnt">Корзина (0)</span>
+  <span id="tot">0 BYN →</span>
+</div>
+
+<div class="ov" id="ov">
+  <div class="sh">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h3>Ваша бронь</h3>
+      <button type="button" style="background:none;border:none;color:#94a3b8;font-size:26px;cursor:pointer" onclick="document.getElementById('ov').style.display='none'">×</button>
+    </div>
+    <div id="list"></div>
+    <select class="sel" id="adr" style="margin-top:16px;padding:12px;font-size:14px">
+      <option>📍 ТЦ «Секрет», 1 этаж (10:00 - 21:00)</option>
+      <option>📍 ул. Советская, 42 (10:00 - 22:00)</option>
+    </select>
+    <button type="button" class="btn" id="ordBtn" style="max-width:100%;margin-top:8px" onclick="finish()">Забронировать товар</button>
+  </div>
+</div>
+
+<script>
+var db=[
+  {id:1,c:'liq',i:'🧪',n:'Podonki Vintage 30ml',s:'Солевой • 20 мг',p:25,v:['Ледяная черника','Малиновый лимонад','Кислое яблоко']},
+  {id:2,c:'liq',i:'💧',n:'Brusko Salt 30ml',s:'Классика • 20 мг',p:22,v:['Энергетик','Виноградный сок','Мятная жвачка']},
+  {id:3,c:'crt',i:'🔋',n:'Картридж XROS Series',s:'Верхняя заправка • 2 мл',p:14,v:['0.6 Ом (Свободная)','0.8 Ом (Полутугая)','1.0 Ом (Тугая)']},
+  {id:4,c:'dev',i:'⚡',n:'Vaporesso XROS 4 Mini',s:'1000 mAh • Type-C',p:85,v:['Space Grey','Midnight Black','Neon Blue']},
+  {id:5,c:'crt',i:'🔌',n:'Картридж Minican',s:'Сетка • 3 мл',p:13,v:['0.8 Ом','1.0 Ом']},
+  {id:6,c:'dev',i:'💨',n:'Voopoo Vmate Pro',s:'900 mAh • Экран',p:92,v:['Dark Blue','Graphite','Silver']}
+];
+var cur='all',cart=[];
+
+function setCat(c,el){
+  cur=c;
+  document.querySelectorAll('.tab').forEach(function(t){t.className='tab'});
+  el.className='tab on';
+  draw();
+}
+
+function draw(){
+  var g=document.getElementById('grid');
+  g.innerHTML='';
+  db.forEach(function(x){
+    if(cur!=='all'&&x.c!==cur)return;
+    var d=document.createElement('div');
+    d.className='card';
+    var opts='';
+    x.v.forEach(function(o){opts+='<option value="'+o+'">'+o+'</option>'});
+    d.innerHTML='<div><div class="pic">'+x.i+'</div><div class="ttl">'+x.n+'</div><div class="sub">'+x.s+'</div></div><div><select class="sel" id="s'+x.id+'">'+opts+'</select><div class="bot"><div class="prc">'+x.p+' BYN</div><button type="button" class="add" onclick="add('+x.id+')">+ В бронь</button></div></div>';
+    g.appendChild(d);
+  });
+}
+
+function add(id){
+  var x=db.find(function(i){return i.id===id});
+  var v=document.getElementById('s'+id).value;
+  var k=id+'_'+v;
+  var f=cart.find(function(i){return i.k===k});
+  if(f)f.q++;else cart.push({k:k,n:x.n,v:v,p:x.p,q:1});
+  upd();
+}
+
+function chg(idx,d){
+  cart[idx].q+=d;
+  if(cart[idx].q<=0)cart.splice(idx,1);
+  upd();
+}
+
+function upd(){
+  var q=0,s=0,h='';
+  cart.forEach(function(i,idx){
+    q+=i.q;s+=i.p*i.q;
+    h+='<div class="row"><div><b>'+i.n+'</b><div style="font-size:12px;color:#94a3b8">'+i.v+' • '+(i.p*i.q)+' BYN</div></div><div style="display:flex;align-items:center;gap:8px"><button type="button" class="qbtn" onclick="chg('+idx+',-1)">-</button><span>'+i.q+'</span><button type="button" class="qbtn" onclick="chg('+idx+',1)">+</button></div></div>';
+  });
+  document.getElementById('list').innerHTML=h;
+  var b=document.getElementById('bar');
+  if(q>0){
+    b.style.display='flex';
+    document.getElementById('cnt').textContent='Корзина ('+q+')';
+    document.getElementById('tot').textContent=s+' BYN →';
+    document.getElementById('ordBtn').textContent='Забронировать ('+s+' BYN)';
+  }else{
+    b.style.display='none';
+    document.getElementById('ov').style.display='none';
+  }
+}
+
+function finish(){
+  var a=document.getElementById('adr').value;
+  var s=cart.reduce(function(t,i){return t+i.p*i.q},0);
+  alert('Бронь оформлена!\nТочка: '+a+'\nСумма: '+s+' BYN');
+  cart.length=0;
+  upd();
+}
+
+draw();
+</script>
+</body>
+</html>
