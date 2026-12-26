@@ -147,7 +147,7 @@ function finish(){
   var a=document.getElementById('adr').value;
   var s=cart.reduce(function(t,i){return t+i.p*i.q},0);
   var payload=JSON.stringify({items:cart,adr:a,sum:s});
-  if(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user){
+  if(tg && tg.sendData){
     tg.sendData(payload);
   }else{
     alert('Бронь оформлена!\nТочка: '+a+'\nСумма: '+s+' BYN');
