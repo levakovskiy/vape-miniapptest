@@ -41,6 +41,10 @@ body{
 .sh{background:#060911;border-top:1px solid #2563eb;border-radius:20px 20px 0 0;padding:20px;max-width:480px;width:100%;margin:0 auto;max-height:85vh;overflow-y:auto}
 .row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #1e293b;font-size:14px}
 .qbtn{background:#020408;border:1px solid #1e293b;color:#fff;width:28px;height:28px;border-radius:6px;cursor:pointer}
+.btn,.tab,.add,.bar,.qbtn,.card{transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s ease,background .16s ease,border-color .16s ease;-webkit-tap-highlight-color:transparent;user-select:none}
+.btn:active,.bar:active{transform:scale(.96);box-shadow:0 0 12px rgba(29,78,216,.8)}
+.tab:active,.add:active,.qbtn:active{transform:scale(.92)}
+.card:active{transform:scale(.985);border-color:rgba(59,130,246,.55)}
 </style>
 </head>
 <body>
@@ -267,6 +271,12 @@ upd();
 }
 }
 draw();
+  document.addEventListener('pointerdown',function(e){
+  if(e.target.closest('.btn,.tab,.add,.bar,.qbtn')){
+    var app=tg||(window.Telegram&&window.Telegram.WebApp);
+    if(app&&app.HapticFeedback)app.HapticFeedback.impactOccurred('light');
+  }
+});
 </script>
 </body>
 </html>
