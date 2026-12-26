@@ -71,8 +71,7 @@ body{background:#020408 linear-gradient(rgba(2,4,8,.72),rgba(2,4,8,.88)),url('bg
     <button type="button" class="btn" id="ordBtn" style="max-width:100%;margin-top:8px">Забронировать товар</button>
   </div>
 </div>
-<script>
-var db=[
+<script>var db=[
   {id:1,c:'liq',i:'🧪',img:'podonki.png',n:'Podonki Vintage 30ml',s:'Солевой • 20 мг',p:25,v:['Ледяная черника','Малиновый лимонад','Кислое яблоко']},
   {id:2,c:'liq',i:'💧',img:'brusko.png',n:'Brusko Salt 30ml',s:'Классика • 20 мг',p:22,v:['Энергетик','Виноградный сок','Мятная жвачка']},
   {id:3,c:'crt',i:'🔋',img:'xros_cart.png',n:'Картридж XROS Series',s:'Верхняя заправка • 2 мл',p:14,v:['0.6 Ом (Свободная)','0.8 Ом (Полутугая)','1.0 Ом (Тугая)']},
@@ -107,25 +106,25 @@ function draw(){
   });
   if(sh===0)g.appendChild(el('div','empty','По запросу ничего не найдено'));
 }
-  function add(id){var x=db.find(function(i){return i.id===id}),v=document.getElementById('s'+id).value,k=id+'_'+v,f=cart.find(function(i){return i.k===k});if(f)f.q++;else cart.push({k:k,n:x.n,v:v,p:x.p,q:1});upd()}
+function add(id){var x=db.find(function(i){return i.id===id}),v=document.getElementById('s'+id).value,k=id+'_'+v,f=cart.find(function(i){return i.k===k});if(f)f.q++;else cart.push({k:k,n:x.n,v:v,p:x.p,q:1});upd()}
 function chg(idx,d){cart[idx].q+=d;if(cart[idx].q<=0)cart.splice(idx,1);upd()}
 function upd(){
-var q=0,s=0,le=document.getElementById('list');le.textContent='';
-cart.forEach(function(i,idx){
-q+=i.q;s+=i.pi.q;var r=el('div','row'),inf=el('div'),b=el('div','',i.n),sb=el('div','',i.v+' • '+(i.pi.q)+' BYN');
-b.style.fontWeight='700';sb.style.cssText='font-size:12px;color:#94a3b8';inf.append(b,sb);
-var ct=el('div');ct.style.cssText='display:flex;align-items:center;gap:8px';
-var mb=el('button','qbtn','-'),pb=el('button','qbtn','+');mb.type='button';pb.type='button';
-mb.onclick=function(){chg(idx,-1)};pb.onclick=function(){chg(idx,1)};
-ct.append(mb,el('span','',i.q),pb);r.append(inf,ct);le.appendChild(r);
-});
-var bar=document.getElementById('bar');
-if(q>0){bar.style.display='flex';document.getElementById('cnt').textContent='Корзина ('+q+')';document.getElementById('tot').textContent=s+' BYN →';document.getElementById('ordBtn').textContent='Забронировать ('+s+' BYN)'}
-else{bar.style.display='none';document.getElementById('ov').style.display='none'}
+  var q=0,s=0,le=document.getElementById('list');le.textContent='';
+  cart.forEach(function(i,idx){
+    q+=i.q;s+=i.p*i.q;var r=el('div','row'),inf=el('div'),b=el('div','',i.n),sb=el('div','',i.v+' • '+(i.p*i.q)+' BYN');
+    b.style.fontWeight='700';sb.style.cssText='font-size:12px;color:#94a3b8';inf.append(b,sb);
+    var ct=el('div');ct.style.cssText='display:flex;align-items:center;gap:8px';
+    var mb=el('button','qbtn','-'),pb=el('button','qbtn','+');mb.type='button';pb.type='button';
+    mb.onclick=function(){chg(idx,-1)};pb.onclick=function(){chg(idx,1)};
+    ct.append(mb,el('span','',i.q),pb);r.append(inf,ct);le.appendChild(r);
+  });
+  var bar=document.getElementById('bar');
+  if(q>0){bar.style.display='flex';document.getElementById('cnt').textContent='Корзина ('+q+')';document.getElementById('tot').textContent=s+' BYN →';document.getElementById('ordBtn').textContent='Забронировать ('+s+' BYN)'}
+  else{bar.style.display='none';document.getElementById('ov').style.display='none'}
 }
 function finish(){
-var a=document.getElementById('adr').value,s=cart.reduce(function(t,i){return t+i.p*i.q},0),pl=JSON.stringify({items:cart,adr:a,sum:s}),app=tg||(window.Telegram&&window.Telegram.WebApp);
-if(app&&app.sendData){app.sendData(pl)}else{alert('Бронь оформлена!\nТочка: '+a+'\nСумма: '+s+' BYN');cart.length=0;upd()}
+  var a=document.getElementById('adr').value,s=cart.reduce(function(t,i){return t+i.p*i.q},0),pl=JSON.stringify({items:cart,adr:a,sum:s}),app=tg||(window.Telegram&&window.Telegram.WebApp);
+  if(app&&app.sendData){app.sendData(pl)}else{alert('Бронь оформлена!\nТочка: '+a+'\nСумма: '+s+' BYN');cart.length=0;upd()}
 }
 draw();
 </script>
