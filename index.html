@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>BLUECLOUD — Vape Store</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#060a12;color:#f8fafc;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:90px;border-left:1px solid #162033;border-right:1px solid #162033}
@@ -42,7 +41,7 @@ body{background:#060a12;color:#f8fafc;max-width:480px;margin:0 auto;min-height:1
   <div class="age-c">18+</div>
   <h2 style="margin-bottom:12px">Подтвердите ваш возраст</h2>
   <p style="font-size:14px;color:#94a3b8;max-width:320px;line-height:1.5;margin-bottom:26px">Каталог предназначен для ознакомления с ассортиментом и бронирования самовывоза для лиц старше 18 лет.</p>
-  <button type="button" class="btn" onclick="document.getElementById('ageBox').style.display='none'">Мне исполнилось 18 лет</button>
+  <button type="button" class="btn" id="ageBtn">Мне исполнилось 18 лет</button>
 </div>
 
 <div class="top">
@@ -51,19 +50,19 @@ body{background:#060a12;color:#f8fafc;max-width:480px;margin:0 auto;min-height:1
 </div>
 
 <div class="search-box">
-  <input type="text" class="search-in" id="srch" placeholder="🔍 Поиск по названию или вкусу..." oninput="draw()">
+  <input type="text" class="search-in" id="srch" placeholder="🔍 Поиск по названию или вкусу...">
 </div>
 
 <div class="tabs">
-  <button type="button" class="tab on" onclick="setCat('all',this)">Все товары</button>
-  <button type="button" class="tab" onclick="setCat('liq',this)">Жидкости</button>
-  <button type="button" class="tab" onclick="setCat('crt',this)">Картриджи</button>
-  <button type="button" class="tab" onclick="setCat('dev',this)">Устройства</button>
+  <button type="button" class="tab on" data-cat="all">Все товары</button>
+  <button type="button" class="tab" data-cat="liq">Жидкости</button>
+  <button type="button" class="tab" data-cat="crt">Картриджи</button>
+  <button type="button" class="tab" data-cat="dev">Устройства</button>
 </div>
 
 <div class="grid" id="grid"></div>
 
-<div class="bar" id="bar" onclick="document.getElementById('ov').style.display='flex'">
+<div class="bar" id="bar">
   <span id="cnt">Корзина (0)</span>
   <span id="tot">0 BYN →</span>
 </div>
@@ -72,21 +71,18 @@ body{background:#060a12;color:#f8fafc;max-width:480px;margin:0 auto;min-height:1
   <div class="sh">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
       <h3>Ваша бронь</h3>
-      <button type="button" style="background:none;border:none;color:#94a3b8;font-size:26px;cursor:pointer" onclick="document.getElementById('ov').style.display='none'">×</button>
+      <button type="button" id="clsBtn" style="background:none;border:none;color:#94a3b8;font-size:26px;cursor:pointer">×</button>
     </div>
     <div id="list"></div>
     <select class="sel" id="adr" style="margin-top:16px;padding:12px;font-size:14px">
       <option>📍 ТЦ «Секрет», 1 этаж (10:00 - 21:00)</option>
       <option>📍 ул. Советская, 42 (10:00 - 22:00)</option>
     </select>
-    <button type="button" class="btn" id="ordBtn" style="max-width:100%;margin-top:8px" onclick="finish()">Забронировать товар</button>
+    <button type="button" class="btn" id="ordBtn" style="max-width:100%;margin-top:8px">Забронировать товар</button>
   </div>
 </div>
 
 <script>
-var tg=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null;
-if(tg)tg.expand();
-
 var db=[
   {id:1,c:'liq',i:'🧪',img:'podonki.png',n:'Podonki Vintage 30ml',s:'Солевой • 20 мг',p:25,v:['Ледяная черника','Малиновый лимонад','Кислое яблоко']},
   {id:2,c:'liq',i:'💧',img:'brusko.png',n:'Brusko Salt 30ml',s:'Классика • 20 мг',p:22,v:['Энергетик','Виноградный сок','Мятная жвачка']},
@@ -95,14 +91,32 @@ var db=[
   {id:5,c:'crt',i:'🔌',img:'minican_cart.png',n:'Картридж Minican',s:'Сетка • 3 мл',p:13,v:['0.8 Ом','1.0 Ом']},
   {id:6,c:'dev',i:'💨',img:'vmate.png',n:'Voopoo Vmate Pro',s:'900 mAh • Экран',p:92,v:['Dark Blue','Graphite','Silver']}
 ];
-var cur='all',cart=[];
+var cur='all',cart=[],tg=null;
 
-function setCat(c,el){
-  cur=c;
-  document.querySelectorAll('.tab').forEach(function(t){t.className='tab'});
-  el.className='tab on';
-  draw();
-}
+var sTag=document.createElement('script');
+sTag.src='https://telegram'+'.org/js/telegram-web-app.js';
+sTag.onload=function(){
+  if(window.Telegram&&window.Telegram.WebApp){
+    tg=window.Telegram.WebApp;
+    tg.expand();
+  }
+};
+document.head.appendChild(sTag);
+
+document.getElementById('ageBtn').onclick=function(){document.getElementById('ageBox').style.display='none'};
+document.getElementById('srch').oninput=draw;
+document.getElementById('bar').onclick=function(){document.getElementById('ov').style.display='flex'};
+document.getElementById('clsBtn').onclick=function(){document.getElementById('ov').style.display='none'};
+document.getElementById('ordBtn').onclick=finish;
+
+document.querySelectorAll('.tab').forEach(function(t){
+  t.onclick=function(){
+    cur=t.getAttribute('data-cat');
+    document.querySelectorAll('.tab').forEach(function(b){b.className='tab'});
+    t.className='tab on';
+    draw();
+  };
+});
 
 function draw(){
   var g=document.getElementById('grid');
@@ -123,9 +137,7 @@ function draw(){
     d.innerHTML='<div><div class="pic">'+picHtml+'</div><div class="ttl">'+x.n+'</div><div class="sub">'+x.s+'</div></div><div><select class="sel" id="s'+x.id+'">'+opts+'</select><div class="bot"><div class="prc">'+x.p+' BYN</div><button type="button" class="add" onclick="add('+x.id+')">+ В бронь</button></div></div>';
     g.appendChild(d);
   });
-  if(shown===0){
-    g.innerHTML='<div class="empty">По запросу ничего не найдено</div>';
-  }
+  if(shown===0)g.innerHTML='<div class="empty">По запросу ничего не найдено</div>';
 }
 
 function add(id){
@@ -158,20 +170,20 @@ function upd(){
     document.getElementById('ordBtn').textContent='Забронировать ('+s+' BYN)';
   }else{
     b.style.display='none';
-    document.getElementById('ov').style.display='none';
-  }
+  document.getElementById('ov').style.display='none';
 }
-
+}
 function finish(){
-  var a=document.getElementById('adr').value;
-  var s=cart.reduce(function(t,i){return t+i.p*i.q},0);
-  var payload=JSON.stringify({items:cart,adr:a,sum:s});
-  if(tg&&tg.sendData){
-    tg.sendData(payload);
-  }else{
-    alert('Бронь оформлена!\nТочка: '+a+'\nСумма: '+s+' BYN');
-    cart.length=0;
-    upd();
+var a=document.getElementById('adr').value;
+var s=cart.reduce(function(t,i){return t+i.p*i.q},0);
+var payload=JSON.stringify({items:cart,adr:a,sum:s});
+var app=tg||(window.Telegram&&window.Telegram.WebApp);
+if(app&&app.sendData){
+app.sendData(payload);
+}else{
+alert('Бронь оформлена!\nТочка: '+a+'\nСумма: '+s+' BYN');
+cart.length=0;
+upd();
 }
 }
 draw();
