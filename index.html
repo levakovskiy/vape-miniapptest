@@ -125,10 +125,17 @@ document.querySelectorAll('.tab').forEach(function(t){
   };
 });
 
+function el(tag,cls,txt){
+  var n=document.createElement(tag);
+  if(cls)n.className=cls;
+  if(txt!==undefined)n.textContent=txt;
+  return n;
+}
+
 function draw(){
   var g=document.getElementById('grid');
   var q=document.getElementById('srch').value.toLowerCase().trim();
-  g.innerHTML='';
+  g.textContent='';
   var shown=0;
   db.forEach(function(x){
     if(cur!=='all'&&x.c!==cur)return;
@@ -136,19 +143,36 @@ function draw(){
     var m2=x.v.some(function(v){return v.toLowerCase().indexOf(q)!==-1});
     if(q&&!m1&&!m2)return;
     shown++;
-    var d=document.createElement('div');
-    d.className='card';
-    var opts='';
-    x.v.forEach(function(o){opts+='<option value="'+o+'">'+o+'</option>'});
-    var pic='<img src="'+x.img+'" onerror="this.style.display=\'none\';this.parentNode.textContent=\''+x.i+'\'">';
-    d.innerHTML='<div><div class="pic">'+pic+'</div><div class="ttl">'+x.n+'</div><div class="sub">'+x.s+'</div></div><div><select class="sel" id="s'+x.id+'">'+opts+'</select><div class="bot"><div class="prc">'+x.p+' BYN</div><button type="button" class="add" onclick="add('+x.id+')">+ В бронь</button></div></div>';
-    g.appendChild(d);
-  });
-  if(shown===0)g.innerHTML='<div class="empty">По запросу ничего не найдено</div>';
-}
+    var d=el('div','card');
+    var top=el('div');
+    var pic=el('div','pic');
+    var im=document.createElement('img');
+    im.src=x.img;
+    im.onerror=function(){this.style.display='none';pic.textContent=x.i};
+    pic.appendChild(im);
+    top.append(pic,el('div','ttl',x.n),el('div','sub',x.s));
 
+    var botWrap=el('div');
+    var sel=el('select','sel');
+    sel.id='s'+x.id;
+    x.v.forEach(function(o){
+      var opt=el('option','',o);
+      opt.value=o;
+      sel.appendChild(opt);
+    });
+    var bot=el('div','bot');
+    var addBtn=el('button','add','+ В бронь');
+    addBtn.type='button';
+addBtn.onclick=function(){add(x.id)};
+bot.append(el('div','prc',x.p+' BYN'),addBtn);
+botWrap.append(sel,bot);
+d.append(top,botWrap);
+g.appendChild(d);
+});
+if(shown===0)g.appendChild(el('div','empty','По запросу ничего не найдено'));
+}
 function add(id){
-  var x=db.find(function(i){return i.id===id});
+var x=db.find(function(i){return i.id===id});
 var v=document.getElementById('s'+id).value;
 var k=id+'_'+v;
 var f=cart.find(function(i){return i.k===k});
@@ -161,12 +185,30 @@ if(cart[idx].q<=0)cart.splice(idx,1);
 upd();
 }
 function upd(){
-var q=0,s=0,h='';
+var q=0,s=0;
+var listEl=document.getElementById('list');
+listEl.textContent='';
 cart.forEach(function(i,idx){
 q+=i.q;s+=i.pi.q;
-h+=''+i.n+''+i.v+' • '+(i.pi.q)+' BYN-'+i.q+'+';
+var row=el('div','row');
+var info=el('div');
+var bEl=el('div','',i.n);
+bEl.style.fontWeight='700';
+var subEl=el('div','',i.v+' • '+(i.pi.q)+' BYN');
+subEl.style.cssText='font-size:12px;color:#94a3b8';
+info.append(bEl,subEl);
+var ctrls=el('div');
+ctrls.style.cssText='display:flex;align-items:center;gap:8px';
+var mBtn=el('button','qbtn','-');
+mBtn.type='button';
+mBtn.onclick=function(){chg(idx,-1)};
+var pBtn=el('button','qbtn','+');
+pBtn.type='button';
+pBtn.onclick=function(){chg(idx,1)};
+ctrls.append(mBtn,el('span','',i.q),pBtn);
+row.append(info,ctrls);
+listEl.appendChild(row);
 });
-document.getElementById('list').innerHTML=h;
 var b=document.getElementById('bar');
 if(q>0){
 b.style.display='flex';
