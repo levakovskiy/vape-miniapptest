@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>BLUECLOUD — Vape Store</title>
+<script src="https://telegram.org"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#060a12;color:#f8fafc;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:90px;border-left:1px solid #162033;border-right:1px solid #162033}
@@ -74,6 +75,9 @@ body{background:#060a12;color:#f8fafc;max-width:480px;margin:0 auto;min-height:1
 </div>
 
 <script>
+var tg=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null;
+if(tg)tg.expand();
+
 var db=[
   {id:1,c:'liq',i:'🧪',n:'Podonki Vintage 30ml',s:'Солевой • 20 мг',p:25,v:['Ледяная черника','Малиновый лимонад','Кислое яблоко']},
   {id:2,c:'liq',i:'💧',n:'Brusko Salt 30ml',s:'Классика • 20 мг',p:22,v:['Энергетик','Виноградный сок','Мятная жвачка']},
@@ -142,9 +146,14 @@ function upd(){
 function finish(){
   var a=document.getElementById('adr').value;
   var s=cart.reduce(function(t,i){return t+i.p*i.q},0);
-  alert('Бронь оформлена!\nТочка: '+a+'\nСумма: '+s+' BYN');
-  cart.length=0;
-  upd();
+  var payload=JSON.stringify({items:cart,adr:a,sum:s});
+  if(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user){
+    tg.sendData(payload);
+  }else{
+    alert('Бронь оформлена!\nТочка: '+a+'\nСумма: '+s+' BYN');
+    cart.length=0;
+    upd();
+  }
 }
 
 draw();
