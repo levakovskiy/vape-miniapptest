@@ -5,34 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>BLUECLOUD — Vape Store</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{
-  background-color:#020408;
-  background-image:linear-gradient(rgba(2,4,8,0.72),rgba(2,4,8,0.88)),url('bg.jpg');
-  background-size:cover;
-  background-position:center;
-  background-attachment:fixed;
-  color:#e2e8f0;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:90px;
-  border-left:1px solid #0f172a;border-right:1px solid #0f172a
-}
-.age{position:fixed;inset:0;background:rgba(2,4,8,0.95);backdrop-filter:blur(12px);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#020408 linear-gradient(rgba(2,4,8,.72),rgba(2,4,8,.88)),url('bg.jpg') center/cover fixed no-repeat;color:#e2e8f0;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:90px;border-left:1px solid #0f172a;border-right:1px solid #0f172a}
+.age{position:fixed;inset:0;background:rgba(2,4,8,.95);backdrop-filter:blur(12px);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
 .age-c{width:92px;height:92px;border-radius:50%;border:2px solid #1e40af;color:#3b82f6;font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:20px;box-shadow:0 0 30px rgba(30,64,175,.6),inset 0 0 18px rgba(30,64,175,.4)}
 .btn{background:linear-gradient(135deg,#172554,#1d4ed8);color:#fff;border:1px solid #2563eb;border-radius:12px;padding:15px 24px;font-size:16px;font-weight:600;cursor:pointer;width:100%;max-width:320px;box-shadow:0 0 22px rgba(29,78,216,.5)}
-.top{display:flex;justify-content:space-between;align-items:center;padding:16px;background:rgba(2,4,8,0.8);backdrop-filter:blur(10px);border-bottom:1px solid rgba(30,41,59,0.5);position:sticky;top:0;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px;background:rgba(2,4,8,.8);backdrop-filter:blur(10px);border-bottom:1px solid rgba(30,41,59,.5);position:sticky;top:0;z-index:10}
 .logo{font-size:20px;font-weight:800;letter-spacing:.5px}.logo span{color:#2563eb;text-shadow:0 0 14px rgba(37,99,235,.75)}
 .tag{font-size:12px;color:#93c5fd;background:rgba(23,37,84,.45);border:1px solid rgba(37,99,235,.35);padding:5px 10px;border-radius:20px}
 .search-box{padding:12px 16px 0}
-.search-in{width:100%;background:rgba(6,9,17,0.75);backdrop-filter:blur(8px);color:#f8fafc;border:1px solid rgba(30,41,59,0.7);border-radius:12px;padding:11px 14px;font-size:14px;outline:none}
+.search-in{width:100%;background:rgba(6,9,17,.75);backdrop-filter:blur(8px);color:#f8fafc;border:1px solid rgba(30,41,59,.7);border-radius:12px;padding:11px 14px;font-size:14px;outline:none}
 .search-in:focus{border-color:#2563eb;box-shadow:0 0 14px rgba(37,99,235,.4)}
 .tabs{display:flex;gap:8px;padding:12px 16px;overflow-x:auto}
-.tab{background:rgba(6,9,17,0.75);backdrop-filter:blur(8px);color:#94a3b8;border:1px solid rgba(30,41,59,0.7);padding:8px 16px;border-radius:20px;font-size:14px;cursor:pointer;white-space:nowrap}
+.tab{background:rgba(6,9,17,.75);backdrop-filter:blur(8px);color:#94a3b8;border:1px solid rgba(30,41,59,.7);padding:8px 16px;border-radius:20px;font-size:14px;cursor:pointer;white-space:nowrap}
 .tab.on{background:#1d4ed8;color:#fff;border-color:#3b82f6;box-shadow:0 0 18px rgba(29,78,216,.6)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
-.card{background:rgba(6,9,17,0.72);backdrop-filter:blur(8px);border:1px solid rgba(30,41,59,0.65);border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
+.card{background:rgba(6,9,17,.72);backdrop-filter:blur(8px);border:1px solid rgba(30,41,59,.65);border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
 .pic{height:110px;border-radius:12px;background:radial-gradient(circle,rgba(29,78,216,.28),transparent 75%);display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:8px;overflow:hidden;position:relative}
 .pic img{width:100%;height:100%;object-fit:contain;padding:6px}
 .ttl{font-size:14px;font-weight:600;margin-bottom:4px;color:#f1f5f9}.sub{font-size:12px;color:#64748b;margin-bottom:8px}
-.sel{width:100%;background:rgba(2,4,8,0.88);color:#e2e8f0;border:1px solid #1e293b;border-radius:8px;padding:6px;font-size:12px;margin-bottom:10px}
+.sel{width:100%;background:rgba(2,4,8,.88);color:#e2e8f0;border:1px solid #1e293b;border-radius:8px;padding:6px;font-size:12px;margin-bottom:10px}
 .bot{display:flex;justify-content:space-between;align-items:center}.prc{font-size:15px;font-weight:700;color:#60a5fa}
 .add{background:rgba(23,37,84,.55);color:#93c5fd;border:1px solid #2563eb;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer}
 .empty{grid-column:1/-1;text-align:center;color:#64748b;padding:30px 0;font-size:14px}
@@ -41,8 +33,9 @@ body{
 .sh{background:#060911;border-top:1px solid #2563eb;border-radius:20px 20px 0 0;padding:20px;max-width:480px;width:100%;margin:0 auto;max-height:85vh;overflow-y:auto}
 .row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #1e293b;font-size:14px}
 .qbtn{background:#020408;border:1px solid #1e293b;color:#fff;width:28px;height:28px;border-radius:6px;cursor:pointer}
-.btn,.tab,.add,.bar,.qbtn,.card{transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s ease,background .16s ease,border-color .16s ease;-webkit-tap-highlight-color:transparent;user-select:none}
-.btn:active,.bar:active{transform:scale(.96);box-shadow:0 0 12px rgba(29,78,216,.8)}
+.btn,.tab,.add,.bar,.qbtn,.card{transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s ease,background .16s ease,border-color .16s ease;user-select:none}
+.btn:active{transform:scale(.96);box-shadow:0 0 12px rgba(29,78,216,.8)}
+.bar:active{transform:translateX(-50%) scale(.96);box-shadow:0 0 12px rgba(29,78,216,.8)}
 .tab:active,.add:active,.qbtn:active{transform:scale(.92)}
 .card:active{transform:scale(.985);border-color:rgba(59,130,246,.55)}
 </style>
@@ -107,12 +100,7 @@ var cur='all',cart=[],tg=null;
 
 var sTag=document.createElement('script');
 sTag.src='https://telegram'+'.org/js/telegram-web-app.js';
-sTag.onload=function(){
-  if(window.Telegram&&window.Telegram.WebApp){
-    tg=window.Telegram.WebApp;
-    tg.expand();
-  }
-};
+sTag.onload=function(){if(window.Telegram&&window.Telegram.WebApp){tg=window.Telegram.WebApp;tg.expand()}};
 document.head.appendChild(sTag);
 
 document.getElementById('ageBtn').onclick=function(){document.getElementById('ageBox').style.display='none'};
@@ -120,6 +108,13 @@ document.getElementById('srch').oninput=draw;
 document.getElementById('bar').onclick=function(){document.getElementById('ov').style.display='flex'};
 document.getElementById('clsBtn').onclick=function(){document.getElementById('ov').style.display='none'};
 document.getElementById('ordBtn').onclick=finish;
+
+document.addEventListener('pointerdown',function(e){
+  if(e.target.closest('.btn,.tab,.add,.bar,.qbtn')){
+    var app=tg||(window.Telegram&&window.Telegram.WebApp);
+    if(app&&app.HapticFeedback)app.HapticFeedback.impactOccurred('light');
+  }
+});
 
 document.querySelectorAll('.tab').forEach(function(t){
   t.onclick=function(){
@@ -133,70 +128,27 @@ document.querySelectorAll('.tab').forEach(function(t){
 function draw(){
   var g=document.getElementById('grid');
   var q=document.getElementById('srch').value.toLowerCase().trim();
-  g.textContent='';
+  g.innerHTML='';
   var shown=0;
   db.forEach(function(x){
     if(cur!=='all'&&x.c!==cur)return;
-    var matchName=x.n.toLowerCase().indexOf(q)!==-1;
-    var matchVar=x.v.some(function(v){return v.toLowerCase().indexOf(q)!==-1});
-    if(q&&!matchName&&!matchVar)return;
+    var m1=x.n.toLowerCase().indexOf(q)!==-1;
+    var m2=x.v.some(function(v){return v.toLowerCase().indexOf(q)!==-1});
+    if(q&&!m1&&!m2)return;
     shown++;
     var d=document.createElement('div');
     d.className='card';
-    var top=document.createElement('div');
-    var pic=document.createElement('div');
-    pic.className='pic';
-    var im=document.createElement('img');
-    im.src=x.img;
-    im.onerror=function(){this.style.display='none';pic.textContent=x.i};
-    pic.appendChild(im);
-    var ttl=document.createElement('div');
-    ttl.className='ttl';
-    ttl.textContent=x.n;
-    var sub=document.createElement('div');
-    sub.className='sub';
-    sub.textContent=x.s;
-    top.appendChild(pic);
-    top.appendChild(ttl);
-    top.appendChild(sub);
+    var opts='';
+    x.v.forEach(function(o){opts+='<option value="'+o+'">'+o+'</option>'});
+    var pic='<img src="'+x.img+'" onerror="this.style.display=\'none\';this.parentNode.textContent=\''+x.i+'\'">';
+    d.innerHTML='<div><div class="pic">'+pic+'</div><div class="ttl">'+x.n+'</div><div class="sub">'+x.s+'</div></div><div><select class="sel" id="s'+x.id+'">'+opts+'</select><div class="bot"><div class="prc">'+x.p+' BYN</div><button type="button" class="add" onclick="add('+x.id+')">+ В бронь</button></div></div>';
+    g.appendChild(d);
+  });
+  if(shown===0)g.innerHTML='<div class="empty">По запросу ничего не найдено</div>';
+}
 
-    var botWrap=document.createElement('div');
-    var sel=document.createElement('select');
-    sel.className='sel';
-    sel.id='s'+x.id;
-    x.v.forEach(function(o){
-      var opt=document.createElement('option');
-      opt.value=o;
-      opt.textContent=o;
-      sel.appendChild(opt);
-    });
-    var bot=document.createElement('div');
-    bot.className='bot';
-    var prc=document.createElement('div');
-    prc.className='prc';
-    prc.textContent=x.p+' BYN';
-    var addBtn=document.createElement('button');
-    addBtn.type='button';
-    addBtn.className='add';
-    addBtn.textContent='+ В бронь';
-    addBtn.onclick=function(){add(x.id)};
-    bot.appendChild(prc);
-    bot.appendChild(addBtn);
-    botWrap.appendChild(sel);
-botWrap.appendChild(bot);
-d.appendChild(top);
-d.appendChild(botWrap);
-g.appendChild(d);
-});
-if(shown===0){
-var emp=document.createElement('div');
-emp.className='empty';
-emp.textContent='По запросу ничего не найдено';
-g.appendChild(emp);
-}
-}
 function add(id){
-var x=db.find(function(i){return i.id===id});
+  var x=db.find(function(i){return i.id===id});
 var v=document.getElementById('s'+id).value;
 var k=id+'_'+v;
 var f=cart.find(function(i){return i.k===k});
@@ -209,43 +161,12 @@ if(cart[idx].q<=0)cart.splice(idx,1);
 upd();
 }
 function upd(){
-var q=0,s=0;
-var listEl=document.getElementById('list');
-listEl.textContent='';
+var q=0,s=0,h='';
 cart.forEach(function(i,idx){
 q+=i.q;s+=i.pi.q;
-var row=document.createElement('div');
-row.className='row';
-var info=document.createElement('div');
-var bEl=document.createElement('div');
-bEl.style.fontWeight='700';
-bEl.textContent=i.n;
-var subEl=document.createElement('div');
-subEl.style.cssText='font-size:12px;color:#94a3b8';
-subEl.textContent=i.v+' • '+(i.pi.q)+' BYN';
-info.appendChild(bEl);
-info.appendChild(subEl);
-var ctrls=document.createElement('div');
-ctrls.style.cssText='display:flex;align-items:center;gap:8px';
-var mBtn=document.createElement('button');
-mBtn.type='button';
-mBtn.className='qbtn';
-mBtn.textContent='-';
-mBtn.onclick=function(){chg(idx,-1)};
-var qSpan=document.createElement('span');
-qSpan.textContent=i.q;
-var pBtn=document.createElement('button');
-pBtn.type='button';
-pBtn.className='qbtn';
-pBtn.textContent='+';
-pBtn.onclick=function(){chg(idx,1)};
-ctrls.appendChild(mBtn);
-ctrls.appendChild(qSpan);
-ctrls.appendChild(pBtn);
-row.appendChild(info);
-row.appendChild(ctrls);
-listEl.appendChild(row);
+h+=''+i.n+''+i.v+' • '+(i.pi.q)+' BYN-'+i.q+'+';
 });
+document.getElementById('list').innerHTML=h;
 var b=document.getElementById('bar');
 if(q>0){
 b.style.display='flex';
@@ -262,21 +183,10 @@ var a=document.getElementById('adr').value;
 var s=cart.reduce(function(t,i){return t+i.p*i.q},0);
 var payload=JSON.stringify({items:cart,adr:a,sum:s});
 var app=tg||(window.Telegram&&window.Telegram.WebApp);
-if(app&&app.sendData){
-app.sendData(payload);
-}else{
-alert('Бронь оформлена!\nТочка: '+a+'\nСумма: '+s+' BYN');
-cart.length=0;
-upd();
-}
+if(app&&app.sendData){app.sendData(payload)}
+else{alert('Бронь оформлена!\nТочка: '+a+'\nСумма: '+s+' BYN');cart.length=0;upd()}
 }
 draw();
-  document.addEventListener('pointerdown',function(e){
-  if(e.target.closest('.btn,.tab,.add,.bar,.qbtn')){
-    var app=tg||(window.Telegram&&window.Telegram.WebApp);
-    if(app&&app.HapticFeedback)app.HapticFeedback.impactOccurred('light');
-  }
-});
 </script>
 </body>
 </html>
